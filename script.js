@@ -45,7 +45,10 @@
     $('.top-brand').innerHTML = '<span class="cross">+</span><span class="rec-dot"></span><span class="rec">REC</span><span class="slash">/</span><span>LÜZ FREQUENCIES</span>';
     const nav = $('.main-nav');
     nav.innerHTML = `<a class="active" href="#work">${t('work')}</a><a href="#sound">${t('sound')}</a><a href="#about">${t('about')}</a><a href="#contact">${t('contact')}</a>`;
-    $('.lang').innerHTML = `<span class="${lang === 'en' ? 'active' : ''}">EN</span><span>/</span><span class="${lang === 'pt' ? 'active' : ''}">PT</span>`;
+    const langToggle = $('.lang');
+if (langToggle) {
+  langToggle.innerHTML = `<span class="${lang === 'en' ? 'active' : ''}">EN</span><span>/</span><span class="${lang === 'pt' ? 'active' : ''}">PT</span>`;
+}
 
     $('.rail-block').innerHTML = `<span>ESTD</span>${content.site.established.map((x,i)=>`<b class="${i===2?'red':''}">${x}</b>`).join('')}`;
     $('.specs').innerHTML = content.site.specs.map(x=>`<b>${x}</b>`).join('');
