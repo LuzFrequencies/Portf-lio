@@ -57,7 +57,10 @@ if (langToggle) {
     $('.discipline').textContent = content.hero.discipline;
     const img = $('.portrait-image img'); img.src = content.hero.image; img.alt = content.hero.imageAlt;
     $('.hero-tags').innerHTML = content.hero.tags.map((x,i)=>`<span class="${i===content.hero.tags.length-1?'red':''}">${x}</span>`).join('');
-    $('.hero-counter').innerHTML = `<span class="red">${content.hero.counter.split('/')[0].trim()}</span><span>/ ${content.hero.counter.split('/')[1]?.trim() || ''}</span>`;
+    const heroCounter = $('.hero-counter');
+if (heroCounter) {
+  heroCounter.innerHTML = `<span class="red">${content.hero.counter.split('/')[0].trim()}</span><span>/ ${content.hero.counter.split('/')[1]?.trim() || ''}</span>`;
+}
     $('.showreel-label').textContent = t('playShowreel');
     $('.duration').textContent = content.hero.showreel.duration;
 
